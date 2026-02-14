@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}SimpleChatbot - Amazon Bedrock AI Assistant{% endblock %}
+
+{% block content %}
+<div class="chat-container">
+    <!-- Header -->
+    <div class="chat-header">
+        <div class="header-content">
+            <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="SimpleChatbot" class="logo">
+            <div class="header-text">
+                <h1>SimpleChatbot</h1>
+                <p class="subtitle">Powered by Amazon Bedrock & Anthropic Claude</p>
+            </div>
+        </div>
+        <div class="model-selector-container">
+            <label for="model-select">Model:</label>
+            <select id="model-select" class="model-select">
+                {% for key, name in models.items() %}
+                <option value="{{ key }}" {% if key == default_model %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <!-- Chat Messages -->
+    <div class="chat-messages" id="chat-messages">
+        <div class="welcome-message">
+            <h2>Welcome to SimpleChatbot! 👋</h2>
+            <p>I'm an AI assistant powered by Amazon Bedrock and Anthropic Claude models.</p>
+            <p>Ask me anything, and I'll do my best to help you!</p>
+            <div class="workshop-badge">
+                <span class="badge-icon">🔨</span>
+                <span>Build the Builder Workshop</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="chat-input-container">
+        <div class="input-wrapper">
+            <textarea 
+                id="user-input" 
+                class="chat-input" 
+                placeholder="Type your message here..."
+                rows="1"
+            ></textarea>
+            <button id="send-button" class="send-button" title="Send message">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                </svg>
+            </button>
+            <button id="clear-button" class="clear-button" title="Clear conversation">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

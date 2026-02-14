@@ -1,0 +1,19 @@
+[project]
+name = "mainagent"
+version = "1.0.0"
+description = "SimpleChatbot Mainagent for AWS Bedrock AgentCore Runtime"
+requires-python = ">=3.10"
+dependencies = [
+    "strands-agents",
+    "bedrock-agentcore",
+    "boto3",
+]
+
+[project.optional-dependencies]
+observability = [
+    "aws-opentelemetry-distro>=0.10.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

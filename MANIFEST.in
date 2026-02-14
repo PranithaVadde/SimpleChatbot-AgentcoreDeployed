@@ -1,0 +1,6 @@
+include README.md
+include LICENSE
+include .env.example
+recursive-include src/simplechatbot/web/static *
+recursive-include src/simplechatbot/web/templates *
+recursive-include docs *
